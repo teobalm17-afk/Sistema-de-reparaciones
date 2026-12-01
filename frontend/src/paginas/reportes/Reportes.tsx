@@ -101,7 +101,7 @@ export default function Reportes() {
       {/* ============================================================ Operativos */}
       <Show when={auth.puede('reportes:operativos')}>
         <h2 class="mt-8 text-lg font-semibold">Operación del taller</h2>
-        <Show when={!ops.error} fallback={<Aviso tipo="error">{(ops.error as Error)?.message}</Aviso>}>
+        <Show when={!ops.error} fallback={<Aviso tipo="error">{(ops.error as unknown as Error)?.message}</Aviso>}>
           <Show when={ops.latest} fallback={<Cargando />}>
             {(o) => (
               <div class="mt-3 space-y-6">
@@ -215,7 +215,7 @@ export default function Reportes() {
       {/* ============================================================ Financieros */}
       <Show when={auth.puede('reportes:financieros')}>
         <h2 class="mt-10 text-lg font-semibold print:break-before-page">Ingresos vs. egresos</h2>
-        <Show when={!fin.error} fallback={<Aviso tipo="error">{(fin.error as Error)?.message}</Aviso>}>
+        <Show when={!fin.error} fallback={<Aviso tipo="error">{(fin.error as unknown as Error)?.message}</Aviso>}>
           <Show when={fin.latest} fallback={<Cargando />}>
             {(f) => {
               const maxDia = () => Math.max(1, ...f().porDia.map((d) => Math.max(Number(d.ingresos), Number(d.egresos))));

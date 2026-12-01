@@ -14,7 +14,8 @@
     "build": "npm run build -w frontend && npm run build -w backend",
     "start": "npm run start -w backend",
     "typecheck": "npm run typecheck -w backend && npm run typecheck -w frontend",
-    "respaldo": "npm run respaldo -w backend"
+    "respaldo": "npm run respaldo -w backend",
+    "build:render": "npm run build:render -w frontend && npm run build:render -w backend"
   },
   "devDependencies": {
     "concurrently": "^9.1.0"

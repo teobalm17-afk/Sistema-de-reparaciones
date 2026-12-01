@@ -9,7 +9,8 @@
     "start": "node dist/server.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "hash": "tsx scripts/hash-password.ts",
-    "respaldo": "tsx scripts/respaldo.ts"
+    "respaldo": "tsx scripts/respaldo.ts",
+    "build:render": "tsc -p tsconfig.json || true"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

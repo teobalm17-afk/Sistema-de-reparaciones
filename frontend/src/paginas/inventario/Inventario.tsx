@@ -191,7 +191,7 @@ export default function Inventario() {
       </div>
 
       <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white">
-        <Show when={!lista.error} fallback={<div class="p-5"><Aviso tipo="error">{(lista.error as Error)?.message}</Aviso></div>}>
+        <Show when={!lista.error} fallback={<div class="p-5"><Aviso tipo="error">{(lista.error as unknown as Error)?.message}</Aviso></div>}>
           <Show when={lista.latest} fallback={<div class="px-5"><Cargando /></div>}>
             <table class="w-full text-left text-sm">
               <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">

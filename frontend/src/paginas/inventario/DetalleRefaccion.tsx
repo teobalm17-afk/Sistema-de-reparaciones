@@ -20,7 +20,7 @@ export default function DetalleRefaccion() {
       <A href="/inventario" class="text-sm text-slate-500 hover:text-slate-800">
         ← Inventario
       </A>
-      <Show when={!datos.error} fallback={<div class="mt-4"><Aviso tipo="error">{(datos.error as Error)?.message}</Aviso></div>}>
+      <Show when={!datos.error} fallback={<div class="mt-4"><Aviso tipo="error">{(datos.error as unknown as Error)?.message}</Aviso></div>}>
         <Show when={datos.latest} fallback={<Cargando />}>
           {(d) => (
             <>

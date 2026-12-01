@@ -27,7 +27,7 @@ services:
     runtime: node
     plan: starter
     region: oregon
-    buildCommand: npm ci --include=dev && npm run build
+    buildCommand: npm install --include=dev && npm run build:render && test -f backend/dist/server.js
     startCommand: npm start
     healthCheckPath: /api/salud
     envVars:

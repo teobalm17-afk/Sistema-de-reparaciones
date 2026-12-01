@@ -179,7 +179,7 @@ export default function TicketRecepcion() {
         </div>
       </div>
 
-      <Show when={!datos.error} fallback={<Aviso tipo="error">{(datos.error as Error)?.message}</Aviso>}>
+      <Show when={!datos.error} fallback={<Aviso tipo="error">{(datos.error as unknown as Error)?.message}</Aviso>}>
         <Show when={datos.latest} fallback={<Cargando />}>
           {(t) => (
             <div class="rounded-xl border border-slate-200 bg-white p-6 print:border-0 print:p-0">

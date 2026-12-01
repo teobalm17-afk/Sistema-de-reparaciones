@@ -49,7 +49,7 @@ export default function TicketCobro() {
         </div>
       </div>
 
-      <Show when={!datos.error} fallback={<Aviso tipo="error">{(datos.error as Error)?.message}</Aviso>}>
+      <Show when={!datos.error} fallback={<Aviso tipo="error">{(datos.error as unknown as Error)?.message}</Aviso>}>
         <Show when={datos.latest} fallback={<Cargando />}>
           {(t) => {
             const m = () => t().movimiento;

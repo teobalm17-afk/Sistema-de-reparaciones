@@ -104,7 +104,7 @@ export default function DetalleCliente() {
         ← Clientes
       </A>
 
-      <Show when={!detalle.error} fallback={<div class="mt-4"><Aviso tipo="error">{(detalle.error as Error)?.message}</Aviso></div>}>
+      <Show when={!detalle.error} fallback={<div class="mt-4"><Aviso tipo="error">{(detalle.error as unknown as Error)?.message}</Aviso></div>}>
         <Show when={detalle.latest} fallback={<Cargando />}>
           {(d) => (
             <>

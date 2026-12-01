@@ -315,7 +315,7 @@ function CorteCaja() {
         </button>
       </div>
 
-      <Show when={!corte.error} fallback={<Aviso tipo="error">{(corte.error as Error)?.message}</Aviso>}>
+      <Show when={!corte.error} fallback={<Aviso tipo="error">{(corte.error as unknown as Error)?.message}</Aviso>}>
         <Show when={corte.latest} fallback={<Cargando />}>
           {(c) => (
             <div class="mt-6 space-y-6 print:mt-0 print:space-y-4 print:text-[12px]">
