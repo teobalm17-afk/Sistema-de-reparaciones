@@ -1,0 +1,6 @@
+# Reemplaza taller.tudominio.com por tu subdominio real.
+# Caddy obtiene y renueva el certificado HTTPS (Let's Encrypt) automáticamente.
+taller.tudominio.com {
+	encode gzip
+	reverse_proxy 127.0.0.1:3000
+}

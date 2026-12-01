@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* Paleta del taller: cámbiala aquí y se aplica en toda la app */
+@theme {
+  --color-marca-50: #eef6ff;
+  --color-marca-100: #d9eaff;
+  --color-marca-500: #2f7cf6;
+  --color-marca-600: #1d64e0;
+  --color-marca-700: #1850b5;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Clases reutilizables (Tailwind v4: se declaran con @utility) */
+@utility campo {
+  @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-marca-500 focus:ring-4 focus:ring-marca-100 disabled:bg-slate-100;
+}
+
+@utility etiqueta {
+  @apply mb-1.5 block text-sm font-medium text-slate-700;
+}
+
+@utility boton {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@utility boton-primario {
+  @apply boton bg-marca-600 text-white hover:bg-marca-700 focus-visible:ring-4 focus-visible:ring-marca-100;
+}
+
+@utility boton-secundario {
+  @apply boton border border-slate-300 bg-white text-slate-700 hover:bg-slate-50;
+}
+
+/* Impresión: fondo blanco y colores exactos en tickets */
+@media print {
+  body {
+    background: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

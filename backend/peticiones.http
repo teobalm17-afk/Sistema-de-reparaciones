@@ -1,0 +1,34 @@
+### Pruebas rápidas de la API (extensión "REST Client" de VS Code)
+### La cookie de sesión se guarda automáticamente entre peticiones.
+
+@api = http://localhost:3000/api
+
+### Salud (verifica conexión a MySQL)
+GET {{api}}/salud
+
+### Login como cajero
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "usuario": "cajero", "password": "Taller2026!" }
+
+### Sesión actual + permisos
+GET {{api}}/auth/me
+
+### Login con contraseña incorrecta (debe dar 401 y quedar en historial)
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "usuario": "cajero", "password": "incorrecta" }
+
+### Cambiar contraseña propia
+POST {{api}}/auth/cambiar-password
+Content-Type: application/json
+
+{ "password_actual": "Taller2026!", "password_nueva": "NuevaClave2026" }
+
+### Cerrar sesión
+POST {{api}}/auth/logout
+Content-Type: application/json
+
+{}

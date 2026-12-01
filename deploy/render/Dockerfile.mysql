@@ -1,0 +1,11 @@
+# MySQL 8 para Render (servicio privado con disco persistente en /var/lib/mysql).
+# El contexto de build es la raíz del proyecto.
+FROM mysql:8.0
+
+# La primera vez que arranca con el disco vacío, MySQL ejecuta estos scripts:
+# crea la base, tablas, triggers, vistas y los datos de ejemplo (DEMO).
+COPY database/schema.sql /docker-entrypoint-initdb.d/01-schema.sql
+COPY deploy/render/taller.cnf /etc/mysql/conf.d/taller.cnf
+
+# Los datos van en una subcarpeta para evitar el "lost+found" que trae el disco.
+CMD ["mysqld", "--datadir=/var/lib/mysql/data"]

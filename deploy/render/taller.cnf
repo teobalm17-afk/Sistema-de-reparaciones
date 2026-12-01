@@ -1,0 +1,11 @@
+[mysqld]
+bind-address = 0.0.0.0
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+default-time-zone = '-06:00'
+log_bin_trust_function_creators = 1
+# Poca memoria: el plan Starter de Render tiene 512 MB
+performance_schema = OFF
+innodb_buffer_pool_size = 128M
+max_connections = 40
+skip-name-resolve

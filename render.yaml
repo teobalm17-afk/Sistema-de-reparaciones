@@ -1,0 +1,69 @@
+# Blueprint de Render: app (Node) + MySQL privado con disco.
+# Render → New → Blueprint → elige tu repositorio de GitHub.
+services:
+  - type: pserv
+    name: taller-mysql
+    runtime: docker
+    plan: starter
+    region: oregon
+    dockerfilePath: ./deploy/render/Dockerfile.mysql
+    dockerContext: .
+    disk:
+      name: mysql-datos
+      mountPath: /var/lib/mysql
+      sizeGB: 1
+    envVars:
+      - key: MYSQL_ROOT_PASSWORD
+        generateValue: true
+      - key: MYSQL_DATABASE
+        value: taller_erp
+      - key: MYSQL_USER
+        value: taller
+      - key: MYSQL_PASSWORD
+        generateValue: true
+
+  - type: web
+    name: taller-erp
+    runtime: node
+    plan: starter
+    region: oregon
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/salud
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_DIST
+        value: ../frontend/dist
+      - key: TRUST_PROXY
+        value: 1
+      - key: COOKIE_SECURE
+        value: 1
+      - key: DB_HOST
+        fromService:
+          type: pserv
+          name: taller-mysql
+          property: host
+      - key: DB_PORT
+        value: 3306
+      - key: DB_NAME
+        value: taller_erp
+      - key: DB_USER
+        value: taller
+      - key: DB_PASSWORD
+        fromService:
+          type: pserv
+          name: taller-mysql
+          envVarKey: MYSQL_PASSWORD
+      - key: DB_TIMEZONE
+        value: "-06:00"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: TALLER_NOMBRE
+        value: Taller de Reparación Electrónica
+      - key: TALLER_DIRECCION
+        value: Av. Principal 123, Col. Centro
+      - key: TALLER_TELEFONO
+        value: 55 1234 5678
