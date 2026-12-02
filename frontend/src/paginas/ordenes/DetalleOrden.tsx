@@ -2,7 +2,7 @@ import { createEffect, createResource, createSignal, For, Show } from 'solid-js'
 import { A, useNavigate, useParams } from '@solidjs/router';
 import { api, ApiError, qs } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
-import { dinero, ESTATUS, etiquetaConcepto, etiquetaMetodo, etiquetaTipo, fecha, fechaHora, telefono } from '../../lib/formato';
+import { dinero, ESTATUS, etiquetaConcepto, etiquetaMetodo, etiquetaSerie, etiquetaTipo, fecha, fechaHora, telefono } from '../../lib/formato';
 import type { DetalleOrden as Detalle, EventoBitacora, Listado, Refaccion, Tecnico } from '../../lib/tipos';
 import { FormCobro } from '../../componentes/FormCobro';
 import { Aviso, Campo, Cargando, InsigniaEstatus, Modal, Tarjeta } from '../../componentes/ui';
@@ -258,7 +258,7 @@ export default function DetalleOrden() {
                         </p>
                       </div>
                       <div>
-                        <p class="text-slate-500">Número de Serie / IMEI</p>
+                        <p class="text-slate-500">{etiquetaSerie(d().orden.tipo_dispositivo)}</p>
                         <p class="font-mono font-semibold">{d().orden.numero_serie_imei}</p>
                       </div>
                       <div class="sm:col-span-2">

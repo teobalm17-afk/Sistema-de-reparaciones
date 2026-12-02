@@ -1,6 +1,6 @@
 import { createSignal, For } from 'solid-js';
 import type { SetStoreFunction } from 'solid-js/store';
-import { TIPOS_DISPOSITIVO } from '../lib/formato';
+import { TIPOS_DISPOSITIVO, etiquetaSerie } from '../lib/formato';
 import type { DatosEquipo } from '../lib/tipos';
 import { Campo } from './ui';
 
@@ -17,6 +17,9 @@ const ACCESORIOS_COMUNES = [
   'Caja original',
   'Lápiz / stylus',
 ];
+
+/** Valor que se guarda cuando el equipo no permite leer su serie/IMEI (pantalla rota, no enciende, etc.). */
+export const SERIE_NO_DISPONIBLE = 'NO DISPONIBLE';
 
 export const equipoVacio = (): DatosEquipo => ({
   tipo_dispositivo: 'celular',
@@ -37,6 +40,24 @@ export function FormEquipo(props: {
 }) {
   const err = (campo: string) => props.errores[(props.prefijo ?? '') + campo];
   const [otro, setOtro] = createSignal('');
+
+  const ayudaSerie = () => {
+    switch (props.datos.tipo_dispositivo) {
+      case 'celular':
+        return 'Marca *#06# para ver el IMEI. Con pantalla rota: revisa la bandeja SIM, la parte trasera o la caja.';
+      case 'tablet':
+        return 'Está en Ajustes › Acerca de, o en la parte trasera. Con SIM tiene IMEI.';
+      case 'consola':
+        return 'Está en una etiqueta en la parte trasera o inferior del equipo.';
+      case 'laptop':
+      case 'computadora':
+        return 'Está en la etiqueta de la base o en Ajustes › Acerca de.';
+      default:
+        return 'Búscalo en la etiqueta del equipo (parte trasera, inferior o caja).';
+    }
+  };
+
+  const sinSerie = () => props.datos.numero_serie_imei === SERIE_NO_DISPONIBLE;
 
   const tiene = (a: string) => props.datos.accesorios_incluidos.includes(a);
   const alternar = (a: string) =>
@@ -69,19 +90,32 @@ export function FormEquipo(props: {
         <input class="campo" value={props.datos.modelo} onInput={(e) => props.set('modelo', e.currentTarget.value)} />
       </Campo>
       <Campo
-        etiqueta="Número de Serie / IMEI"
+        etiqueta={etiquetaSerie(props.datos.tipo_dispositivo)}
         requerido
         error={err('numero_serie_imei')}
         class="sm:col-span-2"
-        ayuda="En celulares marca *#06# para ver el IMEI."
+        ayuda={ayudaSerie()}
       >
         <input
-          class="campo font-mono uppercase tracking-wide"
+          class="campo font-mono uppercase tracking-wide disabled:bg-slate-100 disabled:text-slate-400"
           value={props.datos.numero_serie_imei}
+          disabled={sinSerie()}
           onInput={(e) => props.set('numero_serie_imei', e.currentTarget.value)}
           autocomplete="off"
           spellcheck={false}
         />
+        <label class="mt-2 flex cursor-pointer items-start gap-2 text-sm text-slate-600">
+          <input
+            type="checkbox"
+            class="mt-0.5 h-4 w-4 rounded border-slate-300"
+            checked={sinSerie()}
+            onChange={(e) => props.set('numero_serie_imei', e.currentTarget.checked ? SERIE_NO_DISPONIBLE : '')}
+          />
+          <span>
+            No se puede obtener ahora (pantalla rota, no enciende, bloqueado…). Se registra como «{SERIE_NO_DISPONIBLE}»
+            y puedes capturarlo después editando el equipo.
+          </span>
+        </label>
       </Campo>
       <Campo etiqueta="Falla reportada por el cliente" requerido error={err('falla_reportada')} class="sm:col-span-2">
         <textarea

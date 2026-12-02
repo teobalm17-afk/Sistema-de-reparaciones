@@ -54,7 +54,7 @@ export const esquemaEquipo = z.object({
     .string()
     .trim()
     .toUpperCase()
-    .min(3, 'El Número de Serie / IMEI es obligatorio')
+    .min(3, 'Escribe el número de serie del equipo (IMEI en celulares)')
     .max(60),
   color: textoOpcional(40),
   falla_reportada: z.string().trim().min(3, 'Describe la falla reportada').max(2000),

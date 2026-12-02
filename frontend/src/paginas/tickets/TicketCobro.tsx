@@ -1,7 +1,7 @@
 import { createResource, For, Show } from 'solid-js';
 import { A, useParams } from '@solidjs/router';
 import { api } from '../../lib/api';
-import { dinero, etiquetaConcepto, etiquetaMetodo, etiquetaTipo, fechaHora, telefono } from '../../lib/formato';
+import { dinero, etiquetaConcepto, etiquetaMetodo, etiquetaSerie, etiquetaTipo, fechaHora, telefono } from '../../lib/formato';
 import type { Movimiento } from '../../lib/tipos';
 import { Aviso, Cargando } from '../../componentes/ui';
 import { EstiloPagina, SelectorFormato, usarFormato } from '../../componentes/Impresion';
@@ -99,7 +99,7 @@ export default function TicketCobro() {
                           {etiquetaTipo(ord().tipo_dispositivo)} {ord().marca} {ord().modelo}
                         </p>
                         <p>
-                          <span class="text-slate-600">Serie / IMEI: </span>
+                          <span class="text-slate-600">{etiquetaSerie(ord().tipo_dispositivo)}: </span>
                           <span class="font-mono">{ord().numero_serie_imei}</span>
                         </p>
                       </div>

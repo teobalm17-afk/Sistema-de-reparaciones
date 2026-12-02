@@ -2,7 +2,7 @@ import { createResource, createSignal, For, Show } from 'solid-js';
 import { A, useParams, useSearchParams } from '@solidjs/router';
 import { api } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
-import { dinero, etiquetaMetodo, etiquetaTipo, fecha, fechaHora, telefono } from '../../lib/formato';
+import { dinero, etiquetaMetodo, etiquetaSerie, etiquetaTipo, fecha, fechaHora, telefono } from '../../lib/formato';
 import type { TicketRecepcion as Ticket } from '../../lib/tipos';
 import { Aviso, Cargando } from '../../componentes/ui';
 
@@ -86,7 +86,7 @@ export default function TicketRecepcion() {
             {etiquetaTipo(o.tipo_dispositivo)} · {o.marca} {o.modelo}
           </p>
           <p>
-            <span class="text-slate-600">Serie / IMEI: </span>
+            <span class="text-slate-600">{etiquetaSerie(o.tipo_dispositivo)}: </span>
             <span class="font-mono font-semibold">{o.numero_serie_imei}</span>
           </p>
           <p class="mt-1.5 text-slate-600">Falla reportada:</p>

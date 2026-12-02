@@ -47,6 +47,18 @@ export const TIPOS_DISPOSITIVO = [
   { valor: 'otro', etiqueta: 'Otro' },
 ] as const;
 
+/** Tipos de equipo que realmente traen IMEI (tienen módem celular). */
+const TIPOS_CON_IMEI = ['celular', 'tablet'];
+
+/** Etiqueta del identificador del equipo: IMEI solo donde aplica; en lo demás, número de serie. */
+export function etiquetaSerie(tipo: string): string {
+  if (tipo === 'celular') return 'IMEI';
+  if (tipo === 'tablet') return 'Número de serie / IMEI';
+  return 'Número de serie';
+}
+
+export const tieneImei = (tipo: string) => TIPOS_CON_IMEI.includes(tipo);
+
 export const etiquetaTipo = (v: string) =>
   TIPOS_DISPOSITIVO.find((t) => t.valor === v)?.etiqueta ?? v;
 
