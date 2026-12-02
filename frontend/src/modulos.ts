@@ -117,3 +117,21 @@ export const MODULOS: Modulo[] = [
     componente: Usuarios,
   },
 ];
+
+/**
+ * Cómo se agrupan los módulos en el menú superior (el orden de aquí es el orden del menú).
+ * Un grupo con un solo módulo visible se muestra como enlace directo, sin desplegable.
+ */
+export const ORDEN_GRUPOS = ['Inicio', 'Servicio', 'Clientes', 'Caja e inventario', 'Reportes', 'Administración'] as const;
+
+export const MENU_META: Record<string, { grupo: (typeof ORDEN_GRUPOS)[number]; icono: string }> = {
+  '/': { grupo: 'Inicio', icono: 'inicio' },
+  '/recepcion': { grupo: 'Servicio', icono: 'recepcion' },
+  '/ordenes': { grupo: 'Servicio', icono: 'ordenes' },
+  '/historial': { grupo: 'Servicio', icono: 'historial' },
+  '/clientes': { grupo: 'Clientes', icono: 'clientes' },
+  '/caja': { grupo: 'Caja e inventario', icono: 'caja' },
+  '/inventario': { grupo: 'Caja e inventario', icono: 'inventario' },
+  '/reportes': { grupo: 'Reportes', icono: 'reportes' },
+  '/usuarios': { grupo: 'Administración', icono: 'usuarios' },
+};

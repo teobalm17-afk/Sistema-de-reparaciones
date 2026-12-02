@@ -1,4 +1,4 @@
-# Taller ERP · Micro ERP para reparación de equipos electrónicos
+# MEWTREE · Micro ERP Web para Tienda de Reparación de Equipos Electrónicos
 
 Stack: **MySQL 8** · **Node.js + Express 5 + TypeScript** · **SolidJS + @solidjs/router + Tailwind CSS v4** (Vite).
 

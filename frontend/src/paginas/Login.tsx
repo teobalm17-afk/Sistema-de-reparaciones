@@ -44,10 +44,10 @@ export default function Login() {
           <div class="w-full max-w-sm">
             <div class="mb-8 text-center text-white">
               <div class="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-white/10 text-xl font-bold ring-1 ring-white/20">
-                TE
+                MT
               </div>
-              <h1 class="text-2xl font-semibold tracking-tight">Taller ERP</h1>
-              <p class="mt-1 text-sm text-slate-300">Reparación de equipos electrónicos</p>
+              <h1 class="text-2xl font-semibold tracking-tight">MEWTREE</h1>
+              <p class="mt-1 text-sm text-slate-300">Micro ERP Web para Tienda de Reparación de Equipos Electrónicos</p>
             </div>
 
             <form onSubmit={enviar} class="rounded-2xl bg-white p-6 shadow-2xl shadow-slate-950/30 sm:p-8">
